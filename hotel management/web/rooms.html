@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Rooms</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><h1>Rooms</h1></header>
+  <nav><a href="index.html">Home</a> | <a href="bookings.html">Bookings</a></nav>
+  <main>
+    <h2>Add Room</h2>
+    <form id="roomForm">
+      <input name="number" placeholder="Room number" required />
+      <input name="type" placeholder="Type (Single/Double)" required />
+      <input name="price" placeholder="Price" type="number" step="0.01" required />
+      <button>Add Room</button>
+    </form>
+
+    <h2>All Rooms</h2>
+    <table id="roomsTable">
+      <thead><tr><th>Number</th><th>Type</th><th>Price</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+<script>
+async function loadRooms(){
+  const res = await fetch('/api/rooms');
+  const rooms = await res.json();
+  const tbody = document.querySelector('#roomsTable tbody');
+  tbody.innerHTML = '';
+  rooms.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${r.number}</td><td>${r.type}</td><td>${r.price}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+document.getElementById('roomForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const form = e.target;
+  const data = new URLSearchParams(new FormData(form));
+  await fetch('/api/rooms', {method:'POST', body: data});
+  form.reset();
+  await loadRooms();
+});
+loadRooms();
+</script>
+</body>
+</html>

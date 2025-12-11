@@ -1,0 +1,188 @@
+/* ====== HOTEL MANAGEMENT SYSTEM STYLE ====== */
+:root {
+  --primary: #3b82f6;       /* Blue accent */
+  --secondary: #1e293b;     /* Dark gray-blue */
+  --background: #f8fafc;    /* Light background */
+  --card-bg: #ffffff;
+  --border: #e2e8f0;
+  --text-dark: #0f172a;
+  --text-light: #64748b;
+  --accent: #fbbf24;        /* Golden accent */
+}
+
+/* Reset + Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--background);
+  color: var(--text-dark);
+  line-height: 1.6;
+  padding: 20px;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  text-align: center;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+header h1 {
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+/* Navigation Bar */
+nav {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+nav a {
+  display: inline-block;
+  color: var(--secondary);
+  background-color: var(--card-bg);
+  text-decoration: none;
+  font-weight: 600;
+  margin: 0 10px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  background-color: var(--primary);
+  color: white;
+  box-shadow: 0 4px 8px rgba(59,130,246,0.3);
+}
+
+/* Main content area */
+main {
+  background-color: var(--card-bg);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Section titles */
+h2 {
+  margin-top: 20px;
+  color: var(--primary);
+  border-left: 5px solid var(--accent);
+  padding-left: 10px;
+}
+
+/* Forms */
+form {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #f9fafb;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+form input {
+  flex: 1 1 180px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+form input:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 5px rgba(59,130,246,0.3);
+}
+
+form button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.2s;
+}
+
+form button:hover {
+  background-color: var(--secondary);
+  transform: translateY(-2px);
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+th {
+  background: var(--primary);
+  color: white;
+  text-align: left;
+  padding: 12px;
+  font-weight: 600;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+tr:hover {
+  background: #e2e8f0;
+  transition: 0.2s;
+}
+
+/* Responsive Design */
+@media (max-width: 700px) {
+  main {
+    padding: 15px;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  nav a {
+    margin: 5px;
+  }
+
+  th, td {
+    font-size: 0.9rem;
+  }
+}
+
+/* Footer (optional if you add later) */
+footer {
+  text-align: center;
+  margin-top: 25px;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}

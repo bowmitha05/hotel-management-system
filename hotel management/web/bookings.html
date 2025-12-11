@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Bookings</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><h1>Bookings</h1></header>
+  <nav><a href="index.html">Home</a> | <a href="rooms.html">Rooms</a></nav>
+  <main>
+    <h2>Add Booking</h2>
+    <form id="bookingForm">
+      <input name="customer" placeholder="Customer name" required />
+      <input name="roomNumber" placeholder="Room number" required />
+      <input name="fromDate" type="date" required />
+      <input name="toDate" type="date" required />
+      <button>Book</button>
+    </form>
+
+    <h2>All Bookings</h2>
+    <table id="bookingsTable">
+      <thead><tr><th>Customer</th><th>Room</th><th>From</th><th>To</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+<script>
+async function loadBookings(){
+  const res = await fetch('/api/bookings');
+  const bookings = await res.json();
+  const tbody = document.querySelector('#bookingsTable tbody');
+  tbody.innerHTML = '';
+  bookings.forEach(b => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${b.customer}</td><td>${b.roomNumber}</td><td>${b.from}</td><td>${b.to}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+document.getElementById('bookingForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const data = new URLSearchParams(new FormData(e.target));
+  await fetch('/api/bookings', {method:'POST', body: data});
+  e.target.reset();
+  await loadBookings();
+});
+loadBookings();
+</script>
+</body>
+</html>
